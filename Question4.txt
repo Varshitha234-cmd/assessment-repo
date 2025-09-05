@@ -1,0 +1,57 @@
+import java.util.*;
+class FoodItem {
+String itemName;
+String itemType;
+double itemCost;
+public FoodItem(String itemName, String itemType, double itemCost) {
+this.itemName = itemName;
+this.itemType = itemType;
+this.itemCost = itemCost;
+}
+public String toString() {
+return String.format("%-15s | %-10s | ₹%.2f", itemName, itemType, itemCost);
+}
+}
+public class SimpleMenuManager {
+public static void main(String[] args) {
+Scanner input = new Scanner(System.in);
+List<FoodItem> foodList = new ArrayList<>();
+System.out.print("How many dishes do you want to add? ");
+int totalItems = input.nextInt();
+input.nextLine(); // clear buffer
+for (int i = 1; i <= totalItems; i++) {
+System.out.println("\nAdding item " + i + ":");
+System.out.print("Dish name: ");
+String name = input.nextLine();
+System.out.print("Type (Starter/Main/Dessert): ");
+String type = input.nextLine();
+System.out.print("Price (₹): ");
+double cost = input.nextDouble();
+input.nextLine(); // clear buffer
+foodList.add(new FoodItem(name, type, cost));
+}
+System.out.println("\nHow would you like to sort the menu?");
+System.out.println("1. By Type");
+System.out.println("2. By Price");
+System.out.println("3. By Name");
+System.out.print("Enter your choice (1/2/3): ");
+int sortOption = input.nextInt();
+switch (sortOption) {
+case 1:
+foodList.sort(Comparator.comparing(item -> item.itemType));
+break;
+case 2:
+foodList.sort(Comparator.comparingDouble(item -> item.itemCost));
+break;
+case 3:
+foodList.sort(Comparator.comparing(item -> item.itemName));
+break;
+default:
+System.out.println("Invalid option. Showing menu as entered.");
+}
+System.out.println("\n Final Menu:");
+for (FoodItem dish : foodList) {
+System.out.println(dish);
+}
+}
+}

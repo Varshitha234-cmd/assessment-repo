@@ -1,0 +1,64 @@
+import java.util.*;
+class Customer {
+String shortName, fullName, city, postal;
+String addr1, addr2, addr3;
+Customer(String sn, String fn, String c, String p, String a1, String a2, String a3) {
+this.shortName = sn;
+this.fullName = fn;
+this.city = c;
+this.postal = p;
+this.addr1 = a1;
+this.addr2 = a2;
+this.addr3 = a3;
+}
+public String toString() {
+return shortName + " | " + fullName + " | " + city + " | " + postal + " | " +
+addr1 + ", " + addr2 + ", " + addr3;
+}
+}
+public class CustomerAddressManager {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+List<Customer> customers = new ArrayList<>();
+while (true) {
+System.out.println("\n1. Add Customer 2. List Customers 3. Exit");
+System.out.print("Enter choice: ");
+int choice = sc.nextInt();
+sc.nextLine(); // consume newline
+if (choice == 1) {
+System.out.print("Short Name: ");
+String sn = sc.nextLine();
+System.out.print("Full Name: ");
+String fn = sc.nextLine();
+System.out.print("City: ");
+String city = sc.nextLine();
+String postal;
+while (true) {
+System.out.print("Postal Code (5 digits): ");
+postal = sc.nextLine();
+if (postal.matches("\\d{5}")) break;
+System.out.println("Invalid postal code! Must be 5 digits.");
+}
+System.out.print("Address1: ");
+String a1 = sc.nextLine();
+System.out.print("Address2: ");
+String a2 = sc.nextLine();
+System.out.print("Address3: ");
+String a3 = sc.nextLine();
+customers.add(new Customer(sn, fn, city, postal, a1, a2, a3));
+System.out.println("Customer added successfully!");
+} else if (choice == 2) {
+System.out.println("\n--- Customer List ---");
+for (Customer c : customers) {
+System.out.println(c);
+}
+} else if (choice == 3) {
+System.out.println("Exiting...");
+break;
+} else {
+System.out.println("Invalid choice! Try again.");
+}
+}
+sc.close();
+}
+}

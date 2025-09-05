@@ -1,0 +1,11 @@
+public class ArrArgs {
+public static void main(String[] args) {
+if (args.length == 0) {
+System.out.println("No arguments provided.");
+return;
+}
+for (int k = 0; k < args.length; k++) {
+System.out.println("Value of input index: " + k + " and argument: " + args[k]);
+}
+}
+}

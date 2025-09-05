@@ -1,0 +1,64 @@
+import java.util.*;
+public class MemoryStressTest {
+public static void triggerOutOfMemory() {
+StringBuffer dataBuffer = new StringBuffer();
+long recordIndex = 0;
+try {
+while (true) {
+dataBuffer.append("Entry_" + recordIndex + "_");
+if (recordIndex % 1_000_000 == 0) {
+System.out.println("Records added: " + recordIndex);
+}
+recordIndex++;
+}
+} catch (OutOfMemoryError error) {
+System.out.println(" Memory overflow: " + error.getMessage());
+}
+}
+public static void processWithGarbageCollection() {
+int currentBatch = 1;
+try {
+do {
+StringBuffer batchBuffer = new StringBuffer();
+for (int i = 1; i <= 100_000; i++) {
+batchBuffer.append("Batch_" + currentBatch + "_Item_" + i + "\n");
+}
+System.out.println("✅ Batch " + currentBatch + " processed, size: " +
+batchBuffer.length());
+batchBuffer = null;
+System.gc();
+Thread.sleep(50);
+currentBatch++;
+} while (currentBatch <= 50);
+System.out.println("✅ All batches completed with GC");
+} catch (Exception ex) {
+System.out.println("Error: " + ex);
+}
+}
+public static void processWithoutGarbageCollection() {
+try {
+List<Integer> batchList = new ArrayList<>();
+for (int i = 1; i <= 100; i++) {
+batchList.add(i);
+}
+for (int batchNum : batchList) {
+StringBuffer streamBuffer = new StringBuffer();
+for (int i = 1; i <= 50_000; i++) {
+streamBuffer.append("StreamData_" + i + " ");
+}
+System.out.println("Batch " + batchNum + " streamed, size: " + streamBuffer.length());
+}
+System.out.println("✅ Streaming completed without GC");
+} catch (Exception ex) {
+System.out.println("Error: " + ex);
+}
+}
+public static void main(String[] args) {
+System.out.println(" Starting memory stress test...");
+triggerOutOfMemory();
+System.out.println("\n Running GC-based batch processing...");
+processWithGarbageCollection();
+System.out.println("\n Running memory-efficient streaming...");
+processWithoutGarbageCollection();
+}
+}

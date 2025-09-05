@@ -1,0 +1,74 @@
+You can use Spring Boot with MVC to easily make a project that shows “Hello World” without
+doing a lot of setup. A. The view is just a simple HTML page. You don’t need JSP for this; plain HTML is
+enough. Make a file called hello.html inside the src/main/resources/static/ folder of your
+Spring Boot project. This folder is where Spring Boot automatically looks for static files
+like HTML, CSS, or images. HTML
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hello World Page</title>
+</head>
+<body>
+<h1>Hello, World!</h1>
+<p>This page is served by a Spring Boot controller.</p>
+</body>
+</html>
+
+B. Spring Boot will work as the controller that handles web requests. You create a Java
+class with @RestController to manage incoming requests. Using @GetMapping, you
+link the /hello URL to a method that shows the page or message.
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+public class HelloWorldController {
+@GetMapping("/hello")
+public String hello() {
+return "hello.html"; // Returns the name of the view page
+}
+}
+
+c) Using MySQL DB to Store Values
+Although the "Hello World" example itself doesn't require a database, to meet the prompt's requirement, you can extend the project to fetch the "Hello, World!" message from a MySQL database. Dependencies: Add spring-boot-starter-data-jpa and mysql-connector-java to your pom.xml (Maven) or
+build.gradle (Gradle) file. Configuration: Configure the MySQL connection details in src/main/resources/application.properties. Properties
+spring.datasource.url=jdbc:mysql://localhost:3306/your_database_name
+spring.datasource.username=your_username
+spring.datasource.password=your_password
+spring.jpa.hibernate.ddl-auto=update
+Entity and Repository: Create a Message entity to represent a database table and a MessageRepository to
+interact with it. Java
+// Message.java (Entity)
+import javax.persistence.*;
+@Entity
+public class Message {
+@Id
+@GeneratedValue(strategy = GenerationType.IDENTITY)
+private Long id;
+private String content;
+// Getters and setters
+}
+// MessageRepository.java (Repository)
+import org.springframework.data.jpa.repository.JpaRepository;
+public interface MessageRepository extends JpaRepository<Message, Long> {
+}
+Updated Controller: Modify the controller to fetch the message from the database and pass it to the view. Java
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+@Controller
+public class HelloWorldController {
+@Autowired
+private MessageRepository messageRepository;
+@GetMapping("/hello")
+public String hello(Model model) {
+Message message = messageRepository.findById(1L).orElse(new Message());
+model.addAttribute("messageContent", message.getContent());
+return "hello-db";
+}
+}
+
+d) Can we build a web project without web.XML?
+Yes, absolutely. Modern web frameworks like Spring Boot and servlet containers like Tomcat 7+ and
+Jetty 9+ fully support a Java-based configuration. This is the standard practice now, and it's what allows a
+Spring Boot application to run as a standalone JAR with an embedded server. Instead of web.xml, configuration is handled through:
+Annotations: Like @WebServlet, @Configuration, @ComponentScan, etc. Java Classes: Extending classes like WebApplicationInitializer.
